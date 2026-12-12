@@ -1,0 +1,17 @@
+version: '3'
+
+tasks:
+  dev:
+    desc: Run with automatic reload after edits
+    cmds:
+      - pwsh -NoProfile -File "E:\vs\Scripts_Projects\PowershellScripts\repo-task.ps1" -Task dev -WorkingDir "{{.TASKFILE_DIR}}"
+
+  rel:
+    desc: Release build
+    cmds:
+      - pwsh -NoProfile -File "E:\vs\Scripts_Projects\PowershellScripts\repo-task.ps1" -Task rel -WorkingDir "{{.TASKFILE_DIR}}"
+
+  pub:
+    desc: Publish the release version to D:\SyncTrayzor\_sunamo
+    cmds:
+      - pwsh -NoProfile -File "E:\vs\Scripts_Projects\PowershellScripts\repo-task.ps1" -Task pub -WorkingDir "{{.TASKFILE_DIR}}"
