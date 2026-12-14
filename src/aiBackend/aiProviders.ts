@@ -47,7 +47,7 @@ export async function askClaudeCode(prompt: string, { signal, timeoutMs = DEFAUL
   try {
     return await new Promise<string>((resolve, reject) => {
       const [file, ...lead] = command;
-      const child = spawn(file, [...lead, "--print", "--strict-mcp-config", "--tools="], { cwd, windowsHide: true, stdio: ["pipe", "pipe", "pipe"] });
+      const child = spawn(file, [...lead, "--print", "--safe-mode", "--no-session-persistence", "--strict-mcp-config", "--tools="], { cwd, windowsHide: true, stdio: ["pipe", "pipe", "pipe"] });
       let out = "";
       let err = "";
       let failure = "";

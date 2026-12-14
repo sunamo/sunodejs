@@ -1,4 +1,4 @@
-export declare const AI_BACKENDS: readonly ["claude-in-chrome", "claude-code", "sunamo"];
+export declare const AI_BACKENDS: readonly ["claude-code", "sunamo", "claude-in-chrome"];
 export type AiBackend = (typeof AI_BACKENDS)[number];
 export interface AiSettings {
     backend: AiBackend;
@@ -6,7 +6,7 @@ export interface AiSettings {
 }
 /** Path of the shared settings file; `SHARED_AI_SETTINGS_FILE` overrides it (tests). */
 export declare function aiSettingsFile(): string;
-/** Turns anything read from the file into valid settings; a missing or unknown value means Claude in Chrome. */
+/** Turns anything read from the file into valid settings; a missing or unknown value means Claude Code. */
 export declare function normalizeAiSettings(raw: unknown): AiSettings;
 /** Reads the current choice; call it before every run. */
 export declare function readAiSettings(file?: string): Promise<AiSettings>;

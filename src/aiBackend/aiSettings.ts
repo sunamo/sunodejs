@@ -5,7 +5,7 @@ import fs from "fs";
 import path from "path";
 import { getFolder } from "../AppData";
 
-export const AI_BACKENDS = ["claude-in-chrome", "claude-code", "sunamo"] as const;
+export const AI_BACKENDS = ["claude-code", "sunamo", "claude-in-chrome"] as const;
 export type AiBackend = (typeof AI_BACKENDS)[number];
 export interface AiSettings {
   backend: AiBackend;
@@ -20,11 +20,11 @@ export function aiSettingsFile(): string {
   return process.env.SHARED_AI_SETTINGS_FILE || path.join(getFolder(APP_NAME, "Settings"), FILE_NAME);
 }
 
-/** Turns anything read from the file into valid settings; a missing or unknown value means Claude in Chrome. */
+/** Turns anything read from the file into valid settings; a missing or unknown value means Claude Code. */
 export function normalizeAiSettings(raw: unknown): AiSettings {
   const value = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   return {
-    backend: AI_BACKENDS.includes(value.backend as AiBackend) ? (value.backend as AiBackend) : "claude-in-chrome",
+    backend: AI_BACKENDS.includes(value.backend as AiBackend) ? (value.backend as AiBackend) : "claude-code",
     sunamoToken: typeof value.sunamoToken === "string" ? value.sunamoToken : "",
   };
 }
